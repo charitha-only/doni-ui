@@ -25,6 +25,7 @@ import {
   Type,
   BookOpen,
   Keyboard,
+  LayoutGrid,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from './components/ui/button';
@@ -112,6 +113,7 @@ import { TemplatesView } from './components/views/templates-view';
 import { IconsView } from './components/views/icons-view';
 import { VersionsView } from './components/views/versions-view';
 import { AboutView } from './components/views/about-view';
+import { StudioView } from './components/views/studio-view';
 
 // Production Data & Application Components (v0.4.0)
 import { DataTable } from './components/ui/data-table';
@@ -144,6 +146,7 @@ import { SpotlightLauncher } from './components/ui/spotlight-launcher';
 import { OfflineVault } from './components/ui/offline-vault';
 import { ParticleNetwork } from './components/ui/particle-network';
 import { DynamicIslandHUD } from './components/ui/dynamic-island';
+import { ShaderMeshCard } from './components/ui/shader-mesh-card';
 import { ComponentSandbox } from './components/showcase/component-sandbox';
 import { playUiSound, toggleSound } from './lib/sound-effects';
 
@@ -163,7 +166,7 @@ export function App() {
   const { toast, triggerConfetti } = useToast();
 
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
-  const [currentPage, setCurrentPage] = useState<'home' | 'docs' | 'components' | 'templates' | 'icons' | 'versions' | 'about'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'docs' | 'components' | 'studio' | 'templates' | 'icons' | 'versions' | 'about'>('home');
   const [activeTab, setActiveTab] = useState('dataApp');
   const [demoSwitch1, setDemoSwitch1] = useState(true);
   const [isBtnLoading, setIsBtnLoading] = useState(false);
@@ -233,6 +236,9 @@ export function App() {
         playUiSound('tab');
       } else if (key === 'c') {
         setCurrentPage('components');
+        playUiSound('tab');
+      } else if (key === 'u') {
+        setCurrentPage('studio');
         playUiSound('tab');
       } else if (key === 't') {
         setCurrentPage('templates');
@@ -365,17 +371,18 @@ export function App() {
                   Doni UI
                 </span>
                 <span className="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                  v2.7.0
+                  v3.0.0
                 </span>
               </div>
             </div>
 
-            {/* Menu Bar: Home / Documentation / Components / Icons / Versions / About */}
+            {/* Menu Bar: Home / Documentation / Components / Studio / Icons / Versions / About */}
             <nav className="hidden lg:flex items-center gap-1 bg-muted/40 p-1 rounded-xl border border-border/60">
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'docs', label: 'Documentation' },
                 { id: 'components', label: 'Components' },
+                { id: 'studio', label: 'Studio v3.0' },
                 { id: 'icons', label: 'Icons (1,000+)' },
                 { id: 'versions', label: 'Versions' },
                 { id: 'about', label: 'About' },
@@ -483,6 +490,7 @@ export function App() {
             { id: 'home', label: 'Home' },
             { id: 'docs', label: 'Documentation' },
             { id: 'components', label: 'Components' },
+            { id: 'studio', label: 'Studio v3.0' },
             { id: 'templates', label: 'Templates' },
             { id: 'icons', label: 'Icons (1,000+)' },
             { id: 'versions', label: 'Versions' },
@@ -522,7 +530,7 @@ export function App() {
                 className="flex justify-center"
               >
                 <Badge variant="glow" withPulse className="mb-4 sm:mb-6 px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs">
-                  ✨ Doni UI — Hyper-Responsive, Ultra-Fast React UI Library
+                  ✨ Doni UI v3.0.0 — Apex Visual Page Studio &amp; Shader Mesh OS
                 </Badge>
               </motion.div>
 
@@ -561,12 +569,25 @@ export function App() {
                   size="lg"
                   onClick={() => {
                     triggerConfetti();
-                    setCurrentPage('components');
+                    setCurrentPage('studio');
+                    playUiSound('chime');
                   }}
                   className="h-11 sm:h-12 px-6 sm:px-7 text-xs sm:text-sm font-bold shadow-glow w-full sm:w-auto"
                 >
-                  <Boxes className="w-4 h-4 mr-2 shrink-0" />
-                  Explore 55+ Components
+                  <LayoutGrid className="w-4 h-4 mr-2 shrink-0" />
+                  Open v3.0 Visual Studio
+                </Button>
+
+                <Button
+                  variant="outline"
+                  size="lg"
+                  onClick={() => {
+                    setCurrentPage('components');
+                  }}
+                  className="h-11 sm:h-12 px-5 sm:px-6 text-xs sm:text-sm font-bold border-primary/30 hover:border-primary/60 bg-card/60 w-full sm:w-auto"
+                >
+                  <Boxes className="w-4 h-4 mr-2 text-primary shrink-0" />
+                  Explore 65+ Components
                 </Button>
 
                 <Button
@@ -628,12 +649,37 @@ export function App() {
                 </div>
               </div>
 
-              {/* Doni UI 2.0 Spatial Holographic Card Showcase */}
-              <div className="mt-12 flex justify-center">
-                <SpatialHoloCard
-                  title="Spatial Holographic UI 2.0"
-                  subtitle="Tilt your cursor in 3D to explore real-time prismatic dispersion, diffraction sheen & specular refraction."
-                  badge="v2.0.0 Milestone"
+              {/* Doni UI v3.0 Spatial Holographic & Shader Mesh Showcase */}
+              <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center max-w-5xl mx-auto text-left">
+                <div className="flex justify-center">
+                  <SpatialHoloCard
+                    title="Spatial Holographic UI 2.0"
+                    subtitle="Tilt your cursor in 3D to explore real-time prismatic dispersion, diffraction sheen & specular refraction."
+                    badge="v2.0.0 Milestone"
+                  />
+                </div>
+                <ShaderMeshCard
+                  variant="aurora"
+                  badge="v3.0.0 Shader Mesh"
+                  title="Apex Visual Page Studio & Shader Card"
+                  subtitle="Compose full React landing pages visually with live Bento blocks, responsive device previews, and 1-click TSX code export."
+                  footer={
+                    <div className="flex items-center justify-between w-full gap-2">
+                      <span className="text-[11px] font-mono text-muted-foreground">
+                        npx doni-ui add shader-mesh-card
+                      </span>
+                      <Button
+                        variant="glow"
+                        size="sm"
+                        onClick={() => {
+                          setCurrentPage('studio');
+                          playUiSound('chime');
+                        }}
+                      >
+                        Launch Studio →
+                      </Button>
+                    </div>
+                  }
                 />
               </div>
             </section>
@@ -2802,6 +2848,11 @@ export function App() {
         )}
 
         {/* ========================================================================= */}
+        {/* 3.5. VIEW: APEX VISUAL PAGE STUDIO (v3.0.0)                               */}
+        {/* ========================================================================= */}
+        {currentPage === 'studio' && <StudioView />}
+
+        {/* ========================================================================= */}
         {/* 4. VIEW: TEMPLATES PAGE (v0.9.0)                                          */}
         {/* ========================================================================= */}
         {currentPage === 'templates' && <TemplatesView />}
@@ -2827,7 +2878,7 @@ export function App() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-primary" />
-            <span className="font-bold text-base">Doni UI Library v2.7.0</span>
+            <span className="font-bold text-base">Doni UI Library v3.0.0</span>
             <span className="text-xs text-muted-foreground">
               — Built with love by Charitha
             </span>
@@ -2855,6 +2906,13 @@ export function App() {
                   className="hover:text-primary transition-colors cursor-pointer"
                 >
                   Components
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage('studio')}
+                  className="hover:text-primary transition-colors cursor-pointer"
+                >
+                  Visual Studio
                 </button>
                 <button
                   type="button"

@@ -24,10 +24,29 @@ interface VersionRelease {
 export const VersionsView: React.FC = () => {
   const releases: VersionRelease[] = [
     {
+      version: 'v3.0.0',
+      title: 'Apex Visual Page Studio, Bento Composer & Shader Mesh Engine',
+      date: 'December 3, 2026',
+      isLatest: true,
+      isMilestone: true,
+      highlights: [
+        'Apex Visual Page Studio (StudioView): Full interactive no-code/low-code page composer with 3 instant blueprints (AI SaaS Launchpad, Cyberpunk Portfolio, Fintech Hub), layer reordering, visibility toggles, and real-time property inspector.',
+        'Shader Mesh Card (ShaderMeshCard): Cursor-tracked specular beam + multi-layered aurora/cyber/prism chromatic refraction shaders with 3D perspective tilt.',
+        'Responsive Viewport Switcher & Production TSX Exporter (BentoComposer): Preview composed pages across Desktop, Tablet, and Mobile frames and copy or download clean React + Tailwind TSX code in 1 click.',
+      ],
+      componentsAdded: [
+        'StudioView',
+        'ShaderMeshCard',
+        'BentoBlockRenderer',
+        'generateStudioPageTsx',
+      ],
+      githubUrl: 'https://github.com/charitha-only/doni-ui/releases/tag/v3.0.0',
+    },
+    {
       version: 'v2.7.0',
       title: 'Dynamic Island Morphing Floating HUD & Ambient State Engine',
       date: 'November 23, 2026',
-      isLatest: true,
+      isLatest: false,
       isMilestone: true,
       highlights: [
         'Dynamic Island Morphing HUD (DynamicIsland / DynamicIslandHUD): iOS-style floating pill morphing fluidly between idle, audio player, sprint timer, incoming call, and notification states.',

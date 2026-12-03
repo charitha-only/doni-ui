@@ -52,7 +52,7 @@
   <!-- Version Pill -->
   <g transform="translate(205, 134)">
     <rect width="110" height="36" rx="18" fill="url(#pillGrad)" stroke="#06b6d4" stroke-width="1.5" stroke-opacity="0.6"/>
-    <text x="55" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" fill="#22d3ee" text-anchor="middle">v2.7.0</text>
+    <text x="55" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" fill="#22d3ee" text-anchor="middle">v3.0.0</text>
   </g>
 
   <!-- Headline -->
@@ -63,9 +63,9 @@
 
   <!-- Feature Badges Row -->
   <g transform="translate(100, 400)">
-    <!-- Badge 1: 55+ Components -->
+    <!-- Badge 1: 65+ Components -->
     <rect x="0" y="0" width="190" height="48" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-    <text x="95" y="30" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">📦 55+ Components</text>
+    <text x="95" y="30" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">📦 65+ Components</text>
 
     <!-- Badge 2: 1,000+ Icons -->
     <rect x="206" y="0" width="220" height="48" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>

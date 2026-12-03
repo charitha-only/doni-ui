@@ -285,7 +285,7 @@ export const DynamicIsland: React.FC<DynamicIslandProps> = ({
                 </div>
                 <div>
                   <div className="text-xs font-bold text-white">Build Succeeded</div>
-                  <div className="text-[11px] text-white/60">v2.7.0 deployed to GitHub Pages</div>
+                  <div className="text-[11px] text-white/60">v3.0.0 deployed to GitHub Pages</div>
                 </div>
               </div>
 

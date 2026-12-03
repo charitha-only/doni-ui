@@ -35,6 +35,17 @@ export const SpotlightLauncher: React.FC<{
 
   const actions: QuickAction[] = [
     {
+      id: 'studio',
+      title: 'Open Apex Visual Page Studio (v3.0)',
+      category: 'Tools',
+      shortcut: 'U',
+      icon: Sparkles,
+      action: () => {
+        onNavigate?.('studio');
+        setIsOpen(false);
+      },
+    },
+    {
       id: 'docs',
       title: 'Documentation Manual & Guides',
       category: 'Documentation',

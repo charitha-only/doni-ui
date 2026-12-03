@@ -49,6 +49,8 @@ export * from './components/ui/spotlight-launcher';
 export * from './components/ui/offline-vault';
 export * from './components/ui/particle-network';
 export * from './components/ui/dynamic-island';
+export * from './components/ui/shader-mesh-card';
+export * from './components/ui/bento-composer';
 export * from './components/ui/scroll-to-top';
 export * from './components/ui/shortcuts-dialog';
 
