@@ -24,10 +24,28 @@ interface VersionRelease {
 export const VersionsView: React.FC = () => {
   const releases: VersionRelease[] = [
     {
+      version: 'v3.1.0',
+      title: 'Motion Timeline Sequencer & Keyframe Choreographer Studio',
+      date: 'December 3, 2026',
+      isLatest: true,
+      isMilestone: true,
+      highlights: [
+        'Motion Timeline Sequencer (MotionSequencer): Interactive multi-stage stagger & keyframe choreographer with live Cascade Scale, Elastic Bounce, 3D Rotate-In, and Kinetic Slide presets.',
+        'Real-Time Spring & Stagger Controls: Fine-tune stagger delay (20ms–220ms), spring stiffness, damping, and auto-loop playback across a visual keyframe track.',
+        '1-Click Motion Variants Export: Export clean, copyable Framer Motion container and item variants directly matching your tuned physics.',
+      ],
+      componentsAdded: [
+        'MotionSequencer',
+        'KeyframeTimelineTrack',
+        'SpringVariantsExporter',
+      ],
+      githubUrl: 'https://github.com/charitha-only/doni-ui/releases/tag/v3.1.0',
+    },
+    {
       version: 'v3.0.0',
       title: 'Apex Visual Page Studio, Bento Composer & Shader Mesh Engine',
       date: 'December 3, 2026',
-      isLatest: true,
+      isLatest: false,
       isMilestone: true,
       highlights: [
         'Apex Visual Page Studio (StudioView): Full interactive no-code/low-code page composer with 3 instant blueprints (AI SaaS Launchpad, Cyberpunk Portfolio, Fintech Hub), layer reordering, visibility toggles, and real-time property inspector.',

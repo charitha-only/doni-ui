@@ -147,6 +147,7 @@ import { OfflineVault } from './components/ui/offline-vault';
 import { ParticleNetwork } from './components/ui/particle-network';
 import { DynamicIslandHUD } from './components/ui/dynamic-island';
 import { ShaderMeshCard } from './components/ui/shader-mesh-card';
+import { MotionSequencer } from './components/ui/motion-sequencer';
 import { ComponentSandbox } from './components/showcase/component-sandbox';
 import { playUiSound, toggleSound } from './lib/sound-effects';
 
@@ -371,7 +372,7 @@ export function App() {
                   Doni UI
                 </span>
                 <span className="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                  v3.0.0
+                  v3.1.0
                 </span>
               </div>
             </div>
@@ -530,7 +531,7 @@ export function App() {
                 className="flex justify-center"
               >
                 <Badge variant="glow" withPulse className="mb-4 sm:mb-6 px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs">
-                  ✨ Doni UI v3.0.0 — Apex Visual Page Studio &amp; Shader Mesh OS
+                  ✨ Doni UI v3.1.0 — Motion Timeline Sequencer &amp; Visual Studio OS
                 </Badge>
               </motion.div>
 
@@ -956,6 +957,11 @@ export function App() {
                     Open 1,000+ Icon Studio
                   </Button>
                 </Card>
+              </div>
+
+              {/* v3.1.0 Interactive Motion Timeline Sequencer */}
+              <div className="mt-12">
+                <MotionSequencer />
               </div>
 
               {/* Home Bottom CTA Banner */}
@@ -2878,7 +2884,7 @@ export function App() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-primary" />
-            <span className="font-bold text-base">Doni UI Library v3.0.0</span>
+            <span className="font-bold text-base">Doni UI Library v3.1.0</span>
             <span className="text-xs text-muted-foreground">
               — Built with love by Charitha
             </span>
